@@ -52,24 +52,18 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #wish .from b{display:block;font-weight:400;font-size:1.5em;line-height:1.2}
 .told #wish{opacity:1;visibility:visible;transform:none}
 
-#end{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:12px;padding:0 16px calc(20px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,transform .7s,visibility .7s}
-.done #end{opacity:1;visibility:visible;transform:none}
-#end button{min-height:52px;padding:0 min(1.3em,5.5vw);white-space:nowrap;border-radius:10px;font-size:18px}
-#share{background:var(--cream);color:var(--ink)}
-#again{background:rgba(7,32,38,.82);box-shadow:inset 0 0 0 2px rgba(252,244,225,.55)}
-#end button:active,#mute:active{transform:scale(.97)}
-#end button:focus-visible,#mute:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#again{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));min-height:50px;padding:0 1.2em;white-space:nowrap;border-radius:10px;font-size:18px;background:rgba(7,32,38,.82);box-shadow:inset 0 0 0 2px rgba(252,244,225,.55);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,transform .7s,visibility .7s}
+.done #again{opacity:1;visibility:visible;transform:none}
+.done #again:active,#mute:active{transform:scale(.97)}
+#again:focus-visible,#mute:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 #mute{position:fixed;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;opacity:.8}
 #mute svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #mute[aria-pressed=true] .on,#mute[aria-pressed=false] .off{display:none}
-#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:.55em 1em;border-radius:9px;background:var(--ink);font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none}
-#toast.on{opacity:1}
 @media(orientation:landscape) and (max-height:520px){
   #intro{right:auto;width:calc(50vw - 88px);padding:0 0 0 max(20px,env(safe-area-inset-left));text-align:left}
   #intro .names{font-size:min(4.6vw,11vh)}
   #intro .sub{font-size:min(2.3vw,5vh);white-space:nowrap}
-  #end{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
-  #end button{min-height:44px}
+  #again{min-height:44px;bottom:calc(10px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){#hint{animation:none}}
 </style>
@@ -95,15 +89,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <p class="from">De tot cor, <b>Maria&nbsp;Leonor i&nbsp;Josep</b></p>
 </section>
 
-<nav id="end" aria-label="Opcions">
-  <button id="share" type="button">Comparteix</button>
-  <button id="again" type="button">Torna-hi</button>
-</nav>
+<button id="again" type="button">Torna-hi</button>
 
 <button id="mute" type="button" aria-pressed="false" aria-label="Silencia el so">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><g class="on"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><path class="off" d="M16 9.5l5 5m0-5l-5 5"/></svg>
 </button>
-<div id="toast" role="status"></div>
 
 <script src="poble.js"></script>
 </body>

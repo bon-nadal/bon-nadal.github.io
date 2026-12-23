@@ -697,7 +697,7 @@ function finale() {
   if (finaleAt < 0) return;
   const t = time - finaleAt;
   if (step === 0 && t >= 0) { step = 1; shimmer(); }
-  if (step === 1 && t >= 3.5) { step = 2; document.body.classList.add('told'); $('wish').focus({ preventScroll: true }); }
+  if (step === 1 && t >= 3.5) { step = 2; document.body.classList.add('told'); setTimeout(() => { if (step > 1) $('wish').focus({ preventScroll: true }); }, 200); }
   if (step === 2 && t >= 5.5) { step = 3; document.body.classList.add('done'); }
 }
 
@@ -880,22 +880,12 @@ function frame(now) {
 }
 
 /* ---------- Botons ---------- */
-document.addEventListener('click', e => { if (!e.target.closest('#end,#mute')) toll(); });
-$('again').addEventListener('click', restart);
+document.addEventListener('click', e => { if (!e.target.closest('#again,#mute')) toll(); });
+$('again').addEventListener('click', () => { restart(); $('bell').focus({ preventScroll: true }); });
 $('mute').addEventListener('click', () => {
   muted = !muted;
   $('mute').setAttribute('aria-pressed', muted);
   if (ac) out.gain.setTargetAtTime(muted ? 0 : .85, ac.currentTime, .03);
-});
-function toast(txt) { const t = $('toast'); t.textContent = txt; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
-$('share').addEventListener('click', async () => {
-  const url = location.origin + location.pathname;
-  if (navigator.share) {
-    try { await navigator.share({ title: 'Bon Nadal', text: 'Fes sonar la campana i encén el poble.', url }); } catch (e) { /* ho han tancat */ }
-    return;
-  }
-  try { await navigator.clipboard.writeText(url); toast('Enllaç copiat'); }
-  catch (e) { open('https://wa.me/?text=' + encodeURIComponent(url), '_blank', 'noopener'); }
 });
 document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
 
