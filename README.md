@@ -12,7 +12,7 @@ Felicitació de Nadal interactiva en català: un poble del Pirineu a les fosques
 
 - Publicades amb GitHub Pages (gratuït), des de la branca `main` de `bon-nadal/bon-nadal.github.io`. No queda res pendent.
 - L'adreça ve del nom de l'organització de GitHub, `bon-nadal`, creada el 24/12/2026 perquè no hi surti cap nom d'usuari.
-- Les adreces d'abans ja no funcionen.
+- Les adreces d'abans (`xeanhort.github.io/bon-nadal/…`) ja s'havien compartit, i el repositori `xeanhort/bon-nadal` les envia a les noves. S'ha de mantenir fins al 15/01/2027; llavors es pot esborrar, i deixaran de funcionar.
 - Les tres són iguals, llevat dels noms i del verb en singular.
 - L'enllaç enviat per WhatsApp es veu com una felicitació: una imatge amb «Bon Nadal» i la signatura, el títol «Bon Nadal! 🎄» i una frase que convida a obrir-la.
 - No tenen botó de compartir. Al final només hi ha «Torna-hi», a baix a la dreta.
