@@ -6,6 +6,7 @@
 const $ = id => document.getElementById(id);
 const TAU = Math.PI * 2;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const card = /[?&]targeta\b/.test(location.search);   // «?targeta»: el final, quiet, per fer la imatge de WhatsApp
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const mix = (a, b, t) => a + (b - a) * t;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -535,13 +536,13 @@ const PUFF = radial(64, [[0, 'rgba(226,238,232,.34)'], [.5, 'rgba(226,238,232,.1
 
 /* punts de llum que escriuen «Bon Nadal» */
 function writeSky() {
-  const wide = W > H * .95, lines = wide ? ['Bon Nadal'] : ['Bon', 'Nadal'];
+  const wide = !card && W > H * .95, lines = wide ? ['Bon Nadal'] : ['Bon', 'Nadal'];
   const m = document.createElement('canvas').getContext('2d');
   const font = s => `${s}px "Young Serif", Georgia, serif`;
   m.font = font(100);
   const em = Math.max(...lines.map(l => m.measureText(l).width)) / 100;
-  const size = Math.min(W * (wide ? .74 : .84) / em, H * (wide ? .25 : mix(.138, .165, clamp((H / W - 1.7) / .4))));
-  const top = Math.max(H * (wide ? .05 : .052), 22), lead = .9;
+  const size = card ? H * .25 : Math.min(W * (wide ? .74 : .84) / em, H * (wide ? .25 : mix(.138, .165, clamp((H / W - 1.7) / .4))));
+  const top = card ? H * .03 : Math.max(H * (wide ? .05 : .052), 22), lead = .9;
   const cv = document.createElement('canvas'); cv.width = Math.ceil(W); cv.height = Math.ceil(size * (lines.length * lead + .35));
   const q = cv.getContext('2d', { willReadFrequently: true });
   q.font = font(size); q.textAlign = 'center'; q.fillStyle = '#fff';
@@ -585,6 +586,7 @@ function layout() {
   if (intro.offsetWidth > W * .6) U = Math.min(U, (H - intro.offsetTop - intro.offsetHeight - $('hint').offsetHeight - 36) / (APEX + 22));
   const skyEnd = writeSky(), wish = $('wish');
   wish.style.top = skyEnd + 'px';
+  if (card) U = (H - skyEnd - wish.offsetHeight - 12) / (APEX + 22);
   LIFT = Math.round(clamp(skyEnd + wish.offsetHeight + 16 - (H - (APEX + 20) * U), 0, H * .42));
   wins = []; smokes = [];
   const h = H + LIFT;
@@ -894,7 +896,8 @@ addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => {
 
 const font = document.fonts && document.fonts.load ? document.fonts.load('100px "Young Serif"', 'Bon Nadal') : Promise.resolve();
 Promise.race([font, new Promise(ok => setTimeout(ok, 2500))]).catch(() => {}).then(() => {
-  farNight.style.opacity = nearNight.style.opacity = 0;
+  if (card) { document.body.classList.add('card', 'lit', 'told'); tolls = 3; step = 3; night = nightTo = 1; time = 100; finaleAt = 90; camAt = 80; nextNudge = 1e9; }
+  farNight.style.opacity = nearNight.style.opacity = night;
   layout();
   document.body.classList.add('ready');
   requestAnimationFrame(t => { last = t; frame(t); });

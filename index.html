@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bon Nadal de part de Maria Leonor i Josep</title>
-<meta name="description" content="Una felicitació de Nadal que s'encén a cops de campana.">
+<meta name="description" content="Maria Leonor i Josep t'han preparat una felicitació. Obre-la i toca la campana.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1b434c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ca_ES">
-<meta property="og:title" content="Maria Leonor i Josep et conviden a encendre el poble">
-<meta property="og:description" content="Una felicitació de Nadal que s'encén a cops de campana.">
+<meta property="og:title" content="Bon Nadal! 🎄">
+<meta property="og:description" content="Maria Leonor i Josep t'han preparat una felicitació. Obre-la i toca la campana.">
 <meta property="og:url" content="https://xeanhort.github.io/bon-nadal/">
-<meta property="og:image" content="https://xeanhort.github.io/bon-nadal/og.jpg">
+<meta property="og:image" content="https://xeanhort.github.io/bon-nadal/targeta.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bon Nadal, Maria Leonor i Josep. Un poble nevat amb tots els llums encesos.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b434c'/%3E%3Cpath d='M16 6c-5 0-6.5 4-6.5 8.5 0 4-1 5.5-3 7.5h19c-2-2-3-3.5-3-7.5C22.5 10 21 6 16 6z' fill='%23e3a84c'/%3E%3Ccircle cx='16' cy='24.5' r='2.6' fill='%23cf3b2a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -66,6 +68,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   #again{min-height:44px;bottom:calc(10px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){#hint{animation:none}}
+/* ?targeta: imatge de 1200×630 per a la vista prèvia de WhatsApp */
+.card *{transition:none!important}
+.card :is(#intro,#bell,#again,#mute,#wish .m){display:none}
+.card #wish .from{margin:0;font-size:5.2vh;line-height:1.1;text-shadow:0 .3vh 1.6vh rgba(4,20,25,.9)}
+.card #wish .from b{font-size:8.6vh;line-height:1.1;text-shadow:0 .3vh 2.2vh rgba(4,20,25,.9)}
 </style>
 <noscript><style>#wish{opacity:1;visibility:visible;transform:none;top:36%}#intro,#bell,#mute{display:none}#wish .sr{position:static;width:auto;height:auto;clip-path:none;font-size:56px;margin:0 0 .3em}</style></noscript>
 </head>

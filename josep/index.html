@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- Generada amb variants.py: no l'editis aquí, canvia ../index.html -->
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bon Nadal de part de Josep</title>
+<meta name="description" content="Josep t'ha preparat una felicitació. Obre-la i toca la campana.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b434c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ca_ES">
+<meta property="og:title" content="Bon Nadal! 🎄">
+<meta property="og:description" content="Josep t'ha preparat una felicitació. Obre-la i toca la campana.">
+<meta property="og:url" content="https://xeanhort.github.io/bon-nadal/josep/">
+<meta property="og:image" content="https://xeanhort.github.io/bon-nadal/josep/targeta.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bon Nadal, Josep. Un poble nevat amb tots els llums encesos.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b434c'/%3E%3Cpath d='M16 6c-5 0-6.5 4-6.5 8.5 0 4-1 5.5-3 7.5h19c-2-2-3-3.5-3-7.5C22.5 10 21 6 16 6z' fill='%23e3a84c'/%3E%3Ccircle cx='16' cy='24.5' r='2.6' fill='%23cf3b2a'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Young Serif";src:url(../fonts/young-serif.woff2) format("woff2");font-display:swap}
+:root{--cream:#fcf4e1;--ink:#0f2a30;--red:#cb3a29}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#1b434c}
+body{font-family:"Young Serif",Georgia,serif;color:var(--cream);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+#scene{position:fixed;inset:0;overflow:hidden;opacity:0;transition:opacity .9s}
+.ready #scene{opacity:1}
+#scene canvas{position:absolute;left:0;top:0;display:block;will-change:transform,opacity}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+#intro,#wish{position:fixed;left:0;right:0;padding:0 24px;text-align:center;pointer-events:none;transition:opacity .8s,transform .8s}
+#intro{top:max(6.2vh,calc(env(safe-area-inset-top) + 18px))}
+#intro p{margin:0}
+#intro .names{font-size:clamp(30px,min(11.4vw,6.6vh),66px);line-height:1.04;text-wrap:balance}
+#intro .names span{white-space:nowrap}
+#intro .sub{margin-top:.55em;font-size:clamp(16px,min(4.9vw,2.9vh),25px);line-height:1.3}
+.lit #intro{opacity:0;transform:translateY(-10px)}
+
+#bell{position:fixed;left:0;top:0;outline:none}
+#bell:focus-visible{outline:3px solid var(--cream);outline-offset:4px;border-radius:14px}
+#hint{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:12px;padding:.5em .95em .55em;white-space:nowrap;font-size:clamp(16px,min(4.7vw,2.7vh),21px);line-height:1.15;background:var(--red);border-radius:9px;transition:opacity .35s;animation:nudge 2.4s ease-in-out infinite}
+#hint::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--red);border-bottom-width:0}
+#hint.off{opacity:0}
+@keyframes nudge{0%,60%,100%{transform:translate(-50%,0)}75%{transform:translate(-50%,5px)}}
+
+#wish{opacity:0;visibility:hidden;outline:none;transform:translateY(12px);transition:opacity 1.4s,transform 1.4s,visibility 1.4s;text-shadow:0 1px 12px rgba(4,20,25,.75)}
+#wish p{margin:0 auto}
+#wish .m{max-width:17.5em;font-size:clamp(17px,min(5.5vw,2.95vh),29px);line-height:1.32;text-wrap:balance}
+#wish .from{margin-top:.75em;font-size:clamp(14px,min(4.1vw,2.2vh),20px);line-height:1.25}
+#wish .from b{display:block;font-weight:400;font-size:1.5em;line-height:1.2}
+.told #wish{opacity:1;visibility:visible;transform:none}
+
+#again{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));min-height:50px;padding:0 1.2em;white-space:nowrap;border-radius:10px;font-size:18px;background:rgba(7,32,38,.82);box-shadow:inset 0 0 0 2px rgba(252,244,225,.55);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,transform .7s,visibility .7s}
+.done #again{opacity:1;visibility:visible;transform:none}
+.done #again:active,#mute:active{transform:scale(.97)}
+#again:focus-visible,#mute:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#mute{position:fixed;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;opacity:.8}
+#mute svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mute[aria-pressed=true] .on,#mute[aria-pressed=false] .off{display:none}
+@media(orientation:landscape) and (max-height:520px){
+  #intro{right:auto;width:calc(50vw - 88px);padding:0 0 0 max(20px,env(safe-area-inset-left));text-align:left}
+  #intro .names{font-size:min(4.6vw,11vh)}
+  #intro .sub{font-size:min(2.3vw,5vh);white-space:nowrap}
+  #again{min-height:44px;bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){#hint{animation:none}}
+/* ?targeta: imatge de 1200×630 per a la vista prèvia de WhatsApp */
+.card *{transition:none!important}
+.card :is(#intro,#bell,#again,#mute,#wish .m){display:none}
+.card #wish .from{margin:0;font-size:5.2vh;line-height:1.1;text-shadow:0 .3vh 1.6vh rgba(4,20,25,.9)}
+.card #wish .from b{font-size:10.6vh;line-height:1.1;text-shadow:0 .3vh 2.2vh rgba(4,20,25,.9)}
+</style>
+<noscript><style>#wish{opacity:1;visibility:visible;transform:none;top:36%}#intro,#bell,#mute{display:none}#wish .sr{position:static;width:auto;height:auto;clip-path:none;font-size:56px;margin:0 0 .3em}</style></noscript>
+</head>
+<body>
+<div id="scene" aria-hidden="true">
+  <canvas id="farDusk"></canvas><canvas id="farNight"></canvas>
+  <canvas id="nearDusk"></canvas><canvas id="nearNight"></canvas>
+  <canvas id="live"></canvas>
+</div>
+
+<div id="intro">
+  <p class="names">Josep</p>
+  <p class="sub">et convida a encendre el poble</p>
+</div>
+
+<button id="bell" type="button" aria-label="Toca la campana"><span id="hint" aria-hidden="true">Toca la campana</span></button>
+
+<section id="wish" tabindex="-1">
+  <h1 class="sr">Bon Nadal</h1>
+  <p class="m">Que a casa sempre hi hagi un llum encès i&nbsp;algú&nbsp;esperant.</p>
+  <p class="from">De tot cor, <b>Josep</b></p>
+</section>
+
+<button id="again" type="button">Torna-hi</button>
+
+<button id="mute" type="button" aria-pressed="false" aria-label="Silencia el so">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><g class="on"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><path class="off" d="M16 9.5l5 5m0-5l-5 5"/></svg>
+</button>
+
+<script src="../poble.js"></script>
+</body>
+</html>
