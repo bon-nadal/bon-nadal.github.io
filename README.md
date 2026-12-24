@@ -4,13 +4,15 @@ Felicitació de Nadal interactiva en català: un poble del Pirineu a les fosques
 
 | De part de | Adreça |
 |---|---|
-| Maria Leonor i Josep | <https://xeanhort.github.io/bon-nadal/> |
-| Josep | <https://xeanhort.github.io/bon-nadal/josep/> |
-| Maria Leonor | <https://xeanhort.github.io/bon-nadal/maria-leonor/> |
+| Maria Leonor i Josep | <https://bon-nadal.github.io/> |
+| Josep | <https://bon-nadal.github.io/josep/> |
+| Maria Leonor | <https://bon-nadal.github.io/maria-leonor/> |
 
 ## Estat
 
-- Publicades amb GitHub Pages (gratuït), des de la branca `main`: la de tots dos, el 23/12/2026; les altres dues, el 24/12/2026. No queda res pendent.
+- Publicades amb GitHub Pages (gratuït), des de la branca `main` de `bon-nadal/bon-nadal.github.io`. No queda res pendent.
+- L'adreça ve del nom de l'organització de GitHub, `bon-nadal`, creada el 24/12/2026 perquè no hi surti cap nom d'usuari.
+- Les adreces d'abans (`xeanhort.github.io/bon-nadal/…`) porten a les noves. Ho fa el repositori `xeanhort/bon-nadal`, que ja només serveix per a això: si s'esborra, els enllaços enviats abans del canvi deixen de funcionar.
 - Les tres són iguals, llevat dels noms i del verb en singular.
 - L'enllaç enviat per WhatsApp es veu com una felicitació: una imatge amb «Bon Nadal» i la signatura, el títol «Bon Nadal! 🎄» i una frase que convida a obrir-la.
 - No tenen botó de compartir. Al final només hi ha «Torna-hi», a baix a la dreta.
@@ -33,9 +35,9 @@ Felicitació de Nadal interactiva en català: un poble del Pirineu a les fosques
 
 - **Noms i missatge:** a `index.html`, blocs `#intro` i `#wish`, i les etiquetes del `<head>`. Després, `python3 variants.py targetes` refà les variants i les imatges (cal Firefox i ImageMagick). Si no troba una de les frases que ha de canviar, s'atura i diu quina és.
 - **Una altra variant:** afegeix la carpeta i el nom a `VARIANTS`, a `variants.py`.
-- **Vista de WhatsApp:** els textos són a `og:title` i `og:description`. La imatge és la mateixa pàgina amb `?targeta` al final de l'adreça.
+- **Vista de WhatsApp:** els textos són a `og:title` i `og:description`, i l'adreça, a `og:url` i `og:image` (`variants.py` la passa a les variants). La imatge és la mateixa pàgina amb `?targeta` al final de l'adreça.
 - **WhatsApp encara ensenya la vista antiga:** la té desada. Amb `?1` al final de l'enllaç la torna a carregar.
 - **Text del cel:** a `poble.js`, funció `writeSky()`.
 - **Provar-ho en local:** `python3 -m http.server 0 --bind 127.0.0.1` dins d'aquesta carpeta (el `0` tria un port lliure).
 - **Publicar:** `git push`. Les pàgines s'actualitzen en un minut, més o menys.
-- **Retirar-les:** `gh api -X DELETE repos/xeanhort/bon-nadal/pages`, o esborrar el repositori.
+- **Retirar-les:** `gh api -X DELETE repos/bon-nadal/bon-nadal.github.io/pages`, o esborrar el repositori.

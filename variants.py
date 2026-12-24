@@ -4,16 +4,16 @@
   python3 variants.py            refà les pàgines
   python3 variants.py targetes   refà les pàgines i les imatges de WhatsApp (cal Firefox i ImageMagick)
 """
-import functools, http.server, os, subprocess, sys, tempfile, threading
+import functools, http.server, os, re, subprocess, sys, tempfile, threading
 
 ARREL = os.path.dirname(os.path.abspath(__file__))
-WEB = 'https://xeanhort.github.io/bon-nadal/'
 VARIANTS = {'josep': 'Josep', 'maria-leonor': 'Maria Leonor'}
 
 
 def pagina(font, carpeta, nom):
     """La pàgina de tots dos, amb un sol nom i el verb en singular."""
-    web, html = WEB + carpeta + '/', nom.replace(' ', '&nbsp;')
+    tots = re.search(r'og:url" content="([^"]+)"', font).group(1)      # l'adreça només s'escriu a index.html
+    web, html = tots + carpeta + '/', nom.replace(' ', '&nbsp;')
     canvis = [                                       # (text de tots dos, text de la variant, vegades que hi surt)
         ("Maria Leonor i Josep t'han preparat", nom + " t'ha preparat", 2),
         ('Bon Nadal de part de Maria Leonor i Josep', 'Bon Nadal de part de ' + nom, 1),
@@ -22,8 +22,8 @@ def pagina(font, carpeta, nom):
         ('Maria&nbsp;Leonor i&nbsp;Josep', html, 1),
         ('et conviden a', 'et convida a', 1),
         ('font-size:8.6vh', 'font-size:10.6vh', 1),      # a la targeta, un sol nom hi cap més gran
-        (f'og:url" content="{WEB}"', f'og:url" content="{web}"', 1),
-        (WEB + 'targeta.jpg', web + 'targeta.jpg', 1),
+        (f'og:url" content="{tots}"', f'og:url" content="{web}"', 1),
+        (tots + 'targeta.jpg', web + 'targeta.jpg', 1),
         ('fonts/young-serif.woff2', '../fonts/young-serif.woff2', 2),
         ('src="poble.js"', 'src="../poble.js"', 1),
     ]
